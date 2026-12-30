@@ -101,3 +101,17 @@ All levers on,2031,Kuwait,101329,10.7,108523,129427,84%,3.7,12,0
 All levers on,2031,Qatar,90070,10.4,96465,125798,77%,2.6,10,0
 All levers on,2031,Oman,90070,10.4,96465,125798,77%,2.6,10,0
 All levers on,2031,Bahrain,56294,6.5,60291,78624,77%,2.6,7,0
+
+SECTION 4 - INPUTS TO ADD FOR AN EXACT MODEL,Detail,Why it matters
+"Actual sales by country, brand and month","HAVAL, TANK, POER, WEY, ORA",Replaces the illustrative sales base and country split
+Vehicles in operation by model year,Registration or warranty data,Exact service demand instead of a 6-year estimate
+"Workshops by city, with bays and opening hours",Per distributor,"Pinpoints which cities fill up first, not just countries"
+Technicians by workshop and skill level,Including NEV and Hi4 hybrid certified,"Capacity is limited by people, not only bays"
+Labour hours by job type,"Periodic service, repair, warranty, bodyshop",Turns visits into real bay hours
+Dealer retention by vehicle age,Year 1 to year 6,Shows when customers start leaving for outside garages
+Current appointment lead time and walk-in share,By workshop,Calibrates the wait-time curve
+Parts fill rate and VOR (vehicle off road) cases,By country,Parts delays add hidden capacity loss
+Warranty claims and recall volumes,By model,"Extra workshop load, especially in launch years"
+"New-energy (HEV, PHEV, EV) share of sales",By country and year,Different service intervals and skills
+Planned new workshops and expansions,Location and opening date,Replaces the flat 6 per year assumption
+Service revenue per visit and CSI or NPS by workshop,By country,Links capacity to revenue and customer experience

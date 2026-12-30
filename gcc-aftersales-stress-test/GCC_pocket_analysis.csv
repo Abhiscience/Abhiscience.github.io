@@ -1,0 +1,65 @@
+GCC service pocket analysis - independent concept by Abhinav Sharma; not affiliated with GWM. Pocket parc from an earlier GCC touchpoint model (public data + assumptions); GWM vehicles and workshop locations are outside-in estimates.
+
+View,Pocket,Country,All-brand vehicle parc,Market growth,GWM vehicles in operation (est.),GWM workshops (est.),Service visits a year,Capacity (visits),Utilisation,Action
+2026,Riyadh,Saudi Arabia,4097000,6.5%,32692,14,35307,50400,70%,Hold: capacity in place
+2026,Jeddah / Makkah / Taif,Saudi Arabia,2787000,5.0%,21401,9,23113,32400,71%,Hold: capacity in place
+2026,Dammam / Khobar / Al Ahsa,Saudi Arabia,2214000,5.5%,17223,7,18601,25200,74%,Hold: capacity in place
+2026,Madinah,Saudi Arabia,429000,5.0%,3294,2,3558,7200,49%,Hold: capacity in place
+2026,Buraidah / Unaizah,Saudi Arabia,542000,5.0%,4162,2,4495,7200,62%,Hold: capacity in place
+2026,Abha / Khamis Mushait,Saudi Arabia,554000,4.5%,4199,2,4535,7200,63%,Hold: capacity in place
+2026,Tabuk / NEOM corridor,Saudi Arabia,221000,7.0%,1786,2,1929,7200,27%,Hold: capacity in place
+2026,Hail,Saudi Arabia,197000,4.0%,1473,2,1591,7200,22%,Hold: capacity in place
+2026,Jazan,Saudi Arabia,273000,4.5%,2069,2,2235,7200,31%,Hold: capacity in place
+2026,Najran,Saudi Arabia,120000,4.0%,897,1,969,3600,27%,Hold: capacity in place
+2026,Sakaka / Al Jouf,Saudi Arabia,166000,4.0%,1241,1,1340,3600,37%,Hold: capacity in place
+2026,Arar,Saudi Arabia,75000,4.0%,561,0,606,0,no workshop,No workshop today: mobile service van
+2026,Al Baha,Saudi Arabia,68000,3.5%,502,0,542,0,no workshop,No workshop today: mobile service van
+2026,Abu Dhabi Island,UAE,387000,6.0%,2849,2,3077,7200,43%,Hold: capacity in place
+2026,"AD Mainland (Khalifa City, MBZ, Yas, Shakhbout)",UAE,409000,10.0%,3318,2,3583,7200,50%,Hold: capacity in place
+2026,Mussafah / ICAD / KEZAD,UAE,108000,8.0%,836,1,903,3600,25%,Hold: capacity in place
+2026,Al Ain,UAE,301000,5.0%,2160,2,2333,7200,32%,Hold: capacity in place
+2026,"Al Dhafra (Madinat Zayed, Ruwais)",UAE,86000,4.0%,601,1,649,3600,18%,Hold: capacity in place
+2026,"Dubai Core (Deira, Bur Dubai, Al Quoz)",UAE,935000,8.0%,7234,3,7813,10800,72%,Hold: capacity in place
+2026,"New Dubai (Barsha, JVC, Marina, JLT)",UAE,708000,12.0%,6008,3,6489,10800,60%,Hold: capacity in place
+2026,Dubai South / Jebel Ali / Expo,UAE,278000,15.0%,2515,1,2716,3600,75%,Hold: capacity in place
+2026,"Dubai East (Mirdif, Warqa, Silicon Oasis)",UAE,404000,10.0%,3277,2,3539,7200,49%,Hold: capacity in place
+2026,Sharjah,UAE,560000,7.0%,4228,2,4566,7200,63%,Hold: capacity in place
+2026,Ajman,UAE,194000,8.0%,1501,1,1621,3600,45%,Hold: capacity in place
+2026,Umm Al Quwain,UAE,43000,6.0%,317,0,342,0,no workshop,No workshop today: mobile service van
+2026,Ras Al Khaimah,UAE,151000,7.0%,1140,1,1231,3600,34%,Hold: capacity in place
+2026,Fujairah & East Coast,UAE,86000,5.0%,617,1,666,3600,19%,Hold: capacity in place
+2026,Kuwait,Kuwait,2609000,3.4%,16470,8,17788,28800,62%,Hold: capacity in place
+2026,Qatar,Qatar,1950000,4.0%,14640,7,15811,25200,63%,Hold: capacity in place
+2026,"Oman (Muscat, Batinah, Buraimi)",Oman,1851000,5.6%,14640,7,15811,25200,63%,Hold: capacity in place
+2026,Bahrain,Bahrain,800000,3.0%,9150,5,9882,18000,55%,Hold: capacity in place
+2029 (today's network),Riyadh,Saudi Arabia,4097000,6.5%,68716,14,74213,50400,147%,11 full workshops + express satellite / partner bay
+2029 (today's network),Jeddah / Makkah / Taif,Saudi Arabia,2787000,5.0%,43110,9,46559,32400,144%,7 full workshops
+2029 (today's network),Dammam / Khobar / Al Ahsa,Saudi Arabia,2214000,5.5%,35191,7,38006,25200,151%,6 full workshops
+2029 (today's network),Madinah,Saudi Arabia,429000,5.0%,6636,2,7167,7200,100%,mobile service van
+2029 (today's network),Buraidah / Unaizah,Saudi Arabia,542000,5.0%,8384,2,9055,7200,126%,1 full workshop
+2029 (today's network),Abha / Khamis Mushait,Saudi Arabia,554000,4.5%,8337,2,9004,7200,125%,1 full workshop
+2029 (today's network),Tabuk / NEOM corridor,Saudi Arabia,221000,7.0%,3806,2,4110,7200,57%,Hold: capacity in place
+2029 (today's network),Hail,Saudi Arabia,197000,4.0%,2884,2,3115,7200,43%,Hold: capacity in place
+2029 (today's network),Jazan,Saudi Arabia,273000,4.5%,4109,2,4438,7200,62%,Hold: capacity in place
+2029 (today's network),Najran,Saudi Arabia,120000,4.0%,1757,1,1898,3600,53%,Hold: capacity in place
+2029 (today's network),Sakaka / Al Jouf,Saudi Arabia,166000,4.0%,2430,1,2624,3600,73%,Hold: capacity in place
+2029 (today's network),Arar,Saudi Arabia,75000,4.0%,1098,0,1186,0,no workshop,No workshop today: mobile service van
+2029 (today's network),Al Baha,Saudi Arabia,68000,3.5%,968,0,1045,0,no workshop,No workshop today: mobile service van
+2029 (today's network),Abu Dhabi Island,UAE,387000,6.0%,5406,2,5838,7200,81%,mobile service van
+2029 (today's network),"AD Mainland (Khalifa City, MBZ, Yas, Shakhbout)",UAE,409000,10.0%,7035,2,7598,7200,106%,mobile service van
+2029 (today's network),Mussafah / ICAD / KEZAD,UAE,108000,8.0%,1677,1,1811,3600,50%,Hold: capacity in place
+2029 (today's network),Al Ain,UAE,301000,5.0%,3983,2,4302,7200,60%,Hold: capacity in place
+2029 (today's network),"Al Dhafra (Madinat Zayed, Ruwais)",UAE,86000,4.0%,1077,1,1163,3600,32%,Hold: capacity in place
+2029 (today's network),"Dubai Core (Deira, Bur Dubai, Al Quoz)",UAE,935000,8.0%,14518,3,15679,10800,145%,2 full workshops + mobile service van
+2029 (today's network),"New Dubai (Barsha, JVC, Marina, JLT)",UAE,708000,12.0%,13447,3,14523,10800,134%,2 full workshops
+2029 (today's network),Dubai South / Jebel Ali / Expo,UAE,278000,15.0%,6094,1,6582,3600,183%,1 full workshop + mobile service van
+2029 (today's network),"Dubai East (Mirdif, Warqa, Silicon Oasis)",UAE,404000,10.0%,6949,2,7505,7200,104%,mobile service van
+2029 (today's network),Sharjah,UAE,560000,7.0%,8251,2,8911,7200,124%,1 full workshop
+2029 (today's network),Ajman,UAE,194000,8.0%,3012,1,3253,3600,90%,mobile service van
+2029 (today's network),Umm Al Quwain,UAE,43000,6.0%,601,0,649,0,no workshop,No workshop today: mobile service van
+2029 (today's network),Ras Al Khaimah,UAE,151000,7.0%,2225,1,2403,3600,67%,Hold: capacity in place
+2029 (today's network),Fujairah & East Coast,UAE,86000,5.0%,1138,1,1229,3600,34%,Hold: capacity in place
+2029 (today's network),Kuwait,Kuwait,2609000,3.4%,33714,8,36411,28800,126%,4 full workshops + mobile service van
+2029 (today's network),Qatar,Qatar,1950000,4.0%,29968,7,32365,25200,128%,4 full workshops + mobile service van
+2029 (today's network),"Oman (Muscat, Batinah, Buraimi)",Oman,1851000,5.6%,29968,7,32365,25200,128%,4 full workshops + mobile service van
+2029 (today's network),Bahrain,Bahrain,800000,3.0%,18730,5,20228,18000,112%,2 full workshops

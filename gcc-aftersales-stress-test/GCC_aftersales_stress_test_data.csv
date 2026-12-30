@@ -1,27 +1,28 @@
 GCC aftersales stress test 2026-2031 - backup data. Independent concept by Abhinav Sharma; not affiliated with GWM or its distributors.
 
 SECTION 1 - PUBLIC FIGURES,Value,Source
-"GWM Middle East growth, year on year",42%,"Dubicars / EVLife coverage of GWM Dubai flagship showroom opening, Dec 2026"
+"GWM Middle East growth, year on year",42%,"Coverage of GWM Dubai flagship showroom opening, Dec 2026 (Dubicars, EVLife)"
 GWM GCC showrooms,95,Same coverage
 GWM GCC service workshops,93,Same coverage
-"Chinese brands share of UAE new-car market, H1 2026",~31%,"Cartea market data, cited on LinkedIn, 2026"
-"Chinese brands share of Saudi market, H1 2026 (Haval in top 10)",13.4%,"AutoPunditz, Saudi auto market H1 2026"
+"Haval sales growth in Saudi Arabia, H1 2026",+48% (market -23.5%),"Best Selling Cars Blog, Saudi Arabia H1 2026"
+"All Chinese brands, Saudi Arabia sales, H1 2025","47,728 units (11.6% share)","Sayarabay, Chinese car market in KSA 2025"
+"Haval H9 sales, Saudi Arabia, Jan-Sep 2025","4,485 units","iCartea, Saudi SUV sales 2025"
 
-"SECTION 2 - ASSUMPTIONS (illustrative, replace with internal data)",Value,Note
-2026 GCC sales (units),"100,000",Adjustable in simulator
-Sales 2022-2025 as share of 2026,"35%, 45%, 55%, 70%",Builds vehicles in operation
-Annual sales growth 2027-2031,25%,Adjustable
+SECTION 2 - ASSUMPTIONS (outside-in estimates; replace with internal data),Value,Note
+2026 GCC sales estimate (units),"60,000",Outside-in estimate from the public figures above; adjustable
+Sales 2022-2025,"21k, 27k, 33k, 42k",2025 to 2026 growth matches the reported 42%
+Annual sales growth 2027-2031,15%,Adjustable
 Vehicles in operation,Sales of last 6 years,Warranty and dealer-loyal window
 Dealer service retention,60%,Adjustable
 Service visits per vehicle per year,1.8,Adjustable
-Bays per workshop,6,Adjustable
-Visits per bay per day,4,Includes repairs and bodyshop mix
+GWM bays per workshop,4,Many workshops share space with other brands; adjustable
+Visits per bay per day,3,"Mix of service, repair and bodyshop"
 Working days per year,300,
 New workshops per year,6,Adjustable
 Country split of sales,"KSA 50%, UAE 20%, Kuwait 9%, Qatar 8%, Oman 8%, Bahrain 5%",Illustrative
-Country split of 93 workshops,"KSA 44, UAE 20, Kuwait 8, Qatar 8, Oman 8, Bahrain 5",Illustrative
+Country split of 93 workshops,"KSA 44, UAE 22, Kuwait 8, Qatar 7, Oman 7, Bahrain 5",Illustrative
 Customer leakage,"Starts above 90% utilisation, up to 35% of demand",Customers moving to outside garages
-Revenue per visit,AED 650,Used for revenue at stake
+Revenue per visit,AED 650,For revenue at stake
 Lever: AI booking and scheduling,+12% bay throughput,
 Lever: express lanes,+2 quick bays per workshop at 1.5x turn,
 Lever: mobile service vans,15% of routine visits served off-site,
@@ -29,89 +30,89 @@ Lever: service plans with every sale,+10 points dealer retention,
 
 SECTION 3 - RESULTS BY YEAR AND COUNTRY
 Scenario,Year,Market,Vehicles in operation,Workshops,Service visits demanded,Workshop capacity (visits),Utilisation,Wait to service slot (days),Workshops needed for 80%,Customers lost to outside garages
-Base case (no levers),2026,Saudi Arabia,152500,44,164700,316800,52%,1.0,29,0
-Base case (no levers),2026,UAE,61000,20,65880,144000,46%,1.0,12,0
-Base case (no levers),2026,Kuwait,27450,8,29646,57600,51%,1.0,6,0
-Base case (no levers),2026,Qatar,24400,8,26352,57600,46%,1.0,5,0
-Base case (no levers),2026,Oman,24400,8,26352,57600,46%,1.0,5,0
-Base case (no levers),2026,Bahrain,15250,5,16470,36000,46%,1.0,3,0
-Base case (no levers),2027,Saudi Arabia,215000,47,232200,338400,69%,1.9,41,0
-Base case (no levers),2027,UAE,86000,21.2,92880,152640,61%,1.5,17,0
-Base case (no levers),2027,Kuwait,38700,8.5,41796,61488,68%,1.9,8,0
-Base case (no levers),2027,Qatar,34400,8.5,37152,61056,61%,1.5,7,0
-Base case (no levers),2027,Oman,34400,8.5,37152,61056,61%,1.5,7,0
-Base case (no levers),2027,Bahrain,21500,5.3,23220,38160,61%,1.5,5,0
-Base case (no levers),2028,Saudi Arabia,275625,50,297675,360000,83%,3.5,52,0
-Base case (no levers),2028,UAE,110250,22.4,119070,161280,74%,2.3,21,0
-Base case (no levers),2028,Kuwait,49612,9.1,53582,65376,82%,3.3,10,0
-Base case (no levers),2028,Qatar,44100,9.0,47628,64512,74%,2.3,9,0
-Base case (no levers),2028,Oman,44100,9.0,47628,64512,74%,2.3,9,0
-Base case (no levers),2028,Bahrain,27562,5.6,29768,40320,74%,2.3,6,0
-Base case (no levers),2029,Saudi Arabia,350781,53,378844,381600,99%,24.6,66,19527
-Base case (no levers),2029,UAE,140312,23.6,151538,169920,89%,5.5,27,0
-Base case (no levers),2029,Kuwait,63141,9.6,68192,69264,98%,22.9,12,3202
-Base case (no levers),2029,Qatar,56125,9.4,60615,67968,89%,5.5,11,0
-Base case (no levers),2029,Oman,56125,9.4,60615,67968,89%,5.5,11,0
-Base case (no levers),2029,Bahrain,35078,5.9,37884,42480,89%,5.5,7,0
-Base case (no levers),2030,Saudi Arabia,445352,56,480980,403200,119%,30.0,84,78268
-Base case (no levers),2030,UAE,178141,24.8,192392,178560,108%,30.0,34,18968
-Base case (no levers),2030,Kuwait,80163,10.2,86576,73152,118%,30.0,16,13636
-Base case (no levers),2030,Qatar,71256,9.9,76957,71424,108%,30.0,14,7587
-Base case (no levers),2030,Oman,71256,9.9,76957,71424,108%,30.0,14,7587
-Base case (no levers),2030,Bahrain,44535,6.2,48098,44640,108%,30.0,9,4742
-Base case (no levers),2031,Saudi Arabia,562939,59,607975,424800,143%,30.0,106,118217
-Base case (no levers),2031,UAE,225176,26,243190,187200,130%,30.0,43,47287
-Base case (no levers),2031,Kuwait,101329,10.7,109435,77040,142%,30.0,19,21279
-Base case (no levers),2031,Qatar,90070,10.4,97276,74880,130%,30.0,17,18915
-Base case (no levers),2031,Oman,90070,10.4,97276,74880,130%,30.0,17,18915
-Base case (no levers),2031,Bahrain,56294,6.5,60797,46800,130%,30.0,11,11822
-All levers on,2026,Saudi Arabia,152500,44,163328,532224,31%,1.0,17,0
-All levers on,2026,UAE,61000,20,65331,241920,27%,1.0,7,0
-All levers on,2026,Kuwait,27450,8,29399,96768,30%,1.0,4,0
-All levers on,2026,Qatar,24400,8,26132,96768,27%,1.0,3,0
-All levers on,2026,Oman,24400,8,26132,96768,27%,1.0,3,0
-All levers on,2026,Bahrain,15250,5,16333,60480,27%,1.0,2,0
-All levers on,2027,Saudi Arabia,215000,47,230265,568512,41%,1.0,24,0
-All levers on,2027,UAE,86000,21.2,92106,256435,36%,1.0,10,0
-All levers on,2027,Kuwait,38700,8.5,41448,103300,40%,1.0,5,0
-All levers on,2027,Qatar,34400,8.5,36842,102574,36%,1.0,4,0
-All levers on,2027,Oman,34400,8.5,36842,102574,36%,1.0,4,0
-All levers on,2027,Bahrain,21500,5.3,23026,64109,36%,1.0,3,0
-All levers on,2028,Saudi Arabia,275625,50,295194,604800,49%,1.0,31,0
-All levers on,2028,UAE,110250,22.4,118078,270950,44%,1.0,13,0
-All levers on,2028,Kuwait,49612,9.1,53135,109832,48%,1.0,6,0
-All levers on,2028,Qatar,44100,9.0,47231,108380,44%,1.0,5,0
-All levers on,2028,Oman,44100,9.0,47231,108380,44%,1.0,5,0
-All levers on,2028,Bahrain,27562,5.6,29519,67738,44%,1.0,4,0
-All levers on,2029,Saudi Arabia,350781,53,375687,641088,59%,1.0,39,0
-All levers on,2029,UAE,140312,23.6,150275,285466,53%,1.0,16,0
-All levers on,2029,Kuwait,63141,9.6,67624,116364,58%,1.0,7,0
-All levers on,2029,Qatar,56125,9.4,60110,114186,53%,1.0,7,0
-All levers on,2029,Oman,56125,9.4,60110,114186,53%,1.0,7,0
-All levers on,2029,Bahrain,35078,5.9,37569,71366,53%,1.0,4,0
-All levers on,2030,Saudi Arabia,445352,56,476972,677376,70%,2.0,50,0
-All levers on,2030,UAE,178141,24.8,190789,299981,64%,1.6,20,0
-All levers on,2030,Kuwait,80163,10.2,85855,122895,70%,2.0,9,0
-All levers on,2030,Qatar,71256,9.9,76315,119992,64%,1.6,8,0
-All levers on,2030,Oman,71256,9.9,76315,119992,64%,1.6,8,0
-All levers on,2030,Bahrain,44535,6.2,47697,74995,64%,1.6,5,0
-All levers on,2031,Saudi Arabia,562939,59,602908,713664,84%,3.9,63,0
-All levers on,2031,UAE,225176,26,241163,314496,77%,2.6,25,0
-All levers on,2031,Kuwait,101329,10.7,108523,129427,84%,3.7,12,0
-All levers on,2031,Qatar,90070,10.4,96465,125798,77%,2.6,10,0
-All levers on,2031,Oman,90070,10.4,96465,125798,77%,2.6,10,0
-All levers on,2031,Bahrain,56294,6.5,60291,78624,77%,2.6,7,0
+Base case (no levers),2026,Saudi Arabia,91500,44,98820,158400,62%,1.6,35,0
+Base case (no levers),2026,UAE,36600,22,39528,79200,50%,1.0,14,0
+Base case (no levers),2026,Kuwait,16470,8,17788,28800,62%,1.6,7,0
+Base case (no levers),2026,Qatar,14640,7,15811,25200,63%,1.6,6,0
+Base case (no levers),2026,Oman,14640,7,15811,25200,63%,1.6,6,0
+Base case (no levers),2026,Bahrain,9150,5,9882,18000,55%,1.0,4,0
+Base case (no levers),2027,Saudi Arabia,126000,47,136080,169200,80%,3.1,48,0
+Base case (no levers),2027,UAE,50400,23.2,54432,83520,65%,1.7,19,0
+Base case (no levers),2027,Kuwait,22680,8.5,24494,30744,80%,3.0,9,0
+Base case (no levers),2027,Qatar,20160,7.5,21773,26928,81%,3.1,8,0
+Base case (no levers),2027,Oman,20160,7.5,21773,26928,81%,3.1,8,0
+Base case (no levers),2027,Bahrain,12600,5.3,13608,19080,71%,2.1,5,0
+Base case (no levers),2028,Saudi Arabia,155175,50,167589,180000,93%,8.7,59,2891
+Base case (no levers),2028,UAE,62070,24.4,67036,87840,76%,2.5,24,0
+Base case (no levers),2028,Kuwait,27932,9.1,30166,32688,92%,7.8,11,383
+Base case (no levers),2028,Qatar,24828,8.0,26814,28656,94%,9.3,10,532
+Base case (no levers),2028,Oman,24828,8.0,26814,28656,94%,9.3,10,532
+Base case (no levers),2028,Bahrain,15518,5.6,16759,20160,83%,3.6,6,0
+Base case (no levers),2029,Saudi Arabia,187301,53,202285,190800,106%,30.0,71,18003
+Base case (no levers),2029,UAE,74920,25.6,80914,92160,88%,4.9,29,0
+Base case (no levers),2029,Kuwait,33714,9.6,36411,34632,105%,30.0,13,3062
+Base case (no levers),2029,Qatar,29968,8.4,32366,30384,107%,30.0,12,2971
+Base case (no levers),2029,Oman,29968,8.4,32366,30384,107%,30.0,12,2971
+Base case (no levers),2029,Bahrain,18730,5.9,20229,21240,95%,12.6,8,589
+Base case (no levers),2030,Saudi Arabia,223271,56,241133,201600,120%,30.0,84,39666
+Base case (no levers),2030,UAE,89309,26.8,96453,96480,100%,25.9,34,5344
+Base case (no levers),2030,Kuwait,40189,10.2,43404,36576,119%,30.0,16,6913
+Base case (no levers),2030,Qatar,35723,8.9,38581,32112,120%,30.0,14,6462
+Base case (no levers),2030,Oman,35723,8.9,38581,32112,120%,30.0,14,6462
+Base case (no levers),2030,Bahrain,22327,6.2,24113,22320,108%,30.0,9,2416
+Base case (no levers),2031,Saudi Arabia,262612,59,283621,212400,134%,30.0,99,55149
+Base case (no levers),2031,UAE,105045,28,113448,100800,113%,30.0,40,14211
+Base case (no levers),2031,Kuwait,47270,10.7,51052,38520,133%,30.0,18,9927
+Base case (no levers),2031,Qatar,42018,9.4,45379,33840,134%,30.0,16,8824
+Base case (no levers),2031,Oman,42018,9.4,45379,33840,134%,30.0,16,8824
+Base case (no levers),2031,Bahrain,26261,6.5,28362,23400,121%,30.0,10,4917
+All levers on,2026,Saudi Arabia,91500,44,97996,310464,32%,1.0,18,0
+All levers on,2026,UAE,36600,22,39199,155232,25%,1.0,7,0
+All levers on,2026,Kuwait,16470,8,17639,56448,31%,1.0,4,0
+All levers on,2026,Qatar,14640,7,15679,49392,32%,1.0,3,0
+All levers on,2026,Oman,14640,7,15679,49392,32%,1.0,3,0
+All levers on,2026,Bahrain,9150,5,9800,35280,28%,1.0,2,0
+All levers on,2027,Saudi Arabia,126000,47,134946,331632,41%,1.0,24,0
+All levers on,2027,UAE,50400,23.2,53978,163699,33%,1.0,10,0
+All levers on,2027,Kuwait,22680,8.5,24290,60258,40%,1.0,5,0
+All levers on,2027,Qatar,20160,7.5,21591,52779,41%,1.0,4,0
+All levers on,2027,Oman,20160,7.5,21591,52779,41%,1.0,4,0
+All levers on,2027,Bahrain,12600,5.3,13495,37397,36%,1.0,3,0
+All levers on,2028,Saudi Arabia,155175,50,166192,352800,47%,1.0,30,0
+All levers on,2028,UAE,62070,24.4,66477,172166,39%,1.0,12,0
+All levers on,2028,Kuwait,27932,9.1,29915,64068,47%,1.0,6,0
+All levers on,2028,Qatar,24828,8.0,26591,56166,47%,1.0,5,0
+All levers on,2028,Oman,24828,8.0,26591,56166,47%,1.0,5,0
+All levers on,2028,Bahrain,15518,5.6,16619,39514,42%,1.0,3,0
+All levers on,2029,Saudi Arabia,187301,53,200600,373968,54%,1.0,36,0
+All levers on,2029,UAE,74920,25.6,80240,180634,44%,1.0,15,0
+All levers on,2029,Kuwait,33714,9.6,36108,67879,53%,1.0,7,0
+All levers on,2029,Qatar,29968,8.4,32096,59553,54%,1.0,6,0
+All levers on,2029,Oman,29968,8.4,32096,59553,54%,1.0,6,0
+All levers on,2029,Bahrain,18730,5.9,20060,41630,48%,1.0,4,0
+All levers on,2030,Saudi Arabia,223271,56,239124,395136,61%,1.5,43,0
+All levers on,2030,UAE,89309,26.8,95649,189101,51%,1.0,17,0
+All levers on,2030,Kuwait,40189,10.2,43042,71689,60%,1.5,8,0
+All levers on,2030,Qatar,35723,8.9,38260,62940,61%,1.5,7,0
+All levers on,2030,Oman,35723,8.9,38260,62940,61%,1.5,7,0
+All levers on,2030,Bahrain,22327,6.2,23912,43747,55%,1.0,5,0
+All levers on,2031,Saudi Arabia,262612,59,281258,416304,68%,1.8,50,0
+All levers on,2031,UAE,105045,28,112503,197568,57%,1.0,20,0
+All levers on,2031,Kuwait,47270,10.7,50626,75499,67%,1.8,9,0
+All levers on,2031,Qatar,42018,9.4,45001,66326,68%,1.9,8,0
+All levers on,2031,Oman,42018,9.4,45001,66326,68%,1.9,8,0
+All levers on,2031,Bahrain,26261,6.5,28126,45864,61%,1.6,5,0
 
 SECTION 4 - INPUTS TO ADD FOR AN EXACT MODEL,Detail,Why it matters
-"Actual sales by country, brand and month","HAVAL, TANK, POER, WEY, ORA",Replaces the illustrative sales base and country split
+"Actual sales by country, brand and month","HAVAL, TANK, POER, WEY, ORA",Replaces the outside-in sales estimate and country split
 Vehicles in operation by model year,Registration or warranty data,Exact service demand instead of a 6-year estimate
-"Workshops by city, with bays and opening hours",Per distributor,"Pinpoints which cities fill up first, not just countries"
+"Workshops by city, with GWM bays and opening hours",Per distributor,Pinpoints which cities fill up first
 Technicians by workshop and skill level,Including NEV and Hi4 hybrid certified,"Capacity is limited by people, not only bays"
 Labour hours by job type,"Periodic service, repair, warranty, bodyshop",Turns visits into real bay hours
-Dealer retention by vehicle age,Year 1 to year 6,Shows when customers start leaving for outside garages
+Dealer retention by vehicle age,Year 1 to year 6,Shows when customers start leaving
 Current appointment lead time and walk-in share,By workshop,Calibrates the wait-time curve
-Parts fill rate and VOR (vehicle off road) cases,By country,Parts delays add hidden capacity loss
-Warranty claims and recall volumes,By model,"Extra workshop load, especially in launch years"
+Parts fill rate and VOR cases,By country,Parts delays add hidden capacity loss
+Warranty claims and recall volumes,By model,Extra load in launch years
 "New-energy (HEV, PHEV, EV) share of sales",By country and year,Different service intervals and skills
-Planned new workshops and expansions,Location and opening date,Replaces the flat 6 per year assumption
+Planned new workshops and expansions,Location and opening date,Replaces the flat 6 per year
 Service revenue per visit and CSI or NPS by workshop,By country,Links capacity to revenue and customer experience

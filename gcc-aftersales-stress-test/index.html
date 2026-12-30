@@ -60,17 +60,17 @@ th{color:var(--mut);font-weight:500}
     <div class="fact"><b>+42%</b>GWM Middle East growth, year on year</div>
     <div class="fact"><b>95</b>showrooms in the GCC</div>
     <div class="fact"><b>93</b>service workshops in the GCC</div>
-    <div class="fact"><b>~31%</b>Chinese brands' share of UAE new cars, H1 2026</div>
+    <div class="fact"><b>+48%</b>Haval in Saudi Arabia, H1 2026, in a market down 23.5%</div>
   </div>
 
   <div class="grid">
     <div class="card">
       <h2>Assumptions</h2>
-      <div class="ctl"><label>2026 GCC sales (units) <span id="v_base"></span></label><input id="base" type="range" min="40000" max="200000" step="5000" value="100000"></div>
-      <div class="ctl"><label>Annual sales growth 2027–2031 <span id="v_g"></span></label><input id="g" type="range" min="0" max="50" step="1" value="25"></div>
+      <div class="ctl"><label>2026 GCC sales, estimate <span id="v_base"></span></label><input id="base" type="range" min="30000" max="150000" step="5000" value="60000"></div>
+      <div class="ctl"><label>Annual sales growth 2027–2031 <span id="v_g"></span></label><input id="g" type="range" min="0" max="50" step="1" value="15"></div>
       <div class="ctl"><label>Customers who service at the dealer <span id="v_ret"></span></label><input id="ret" type="range" min="30" max="90" step="1" value="60"></div>
       <div class="ctl"><label>Visits per vehicle per year <span id="v_vis"></span></label><input id="vis" type="range" min="1" max="3" step="0.1" value="1.8"></div>
-      <div class="ctl"><label>Bays per workshop <span id="v_bay"></span></label><input id="bay" type="range" min="4" max="20" step="1" value="6"></div>
+      <div class="ctl"><label>GWM bays per workshop <span id="v_bay"></span></label><input id="bay" type="range" min="2" max="12" step="1" value="4"></div>
       <div class="ctl"><label>New workshops per year (GCC) <span id="v_new"></span></label><input id="nw" type="range" min="0" max="30" step="1" value="6"></div>
       <h2 style="margin-top:18px">Levers</h2>
       <label class="tog"><input type="checkbox" id="l_ai"><span>AI booking and bay scheduling<small>+12% throughput per bay (smoother load, fewer idle hours)</small></span></label>
@@ -106,15 +106,15 @@ th{color:var(--mut);font-weight:500}
       </div>
       <div class="card" style="margin-top:18px">
         <h2>Inputs to add for an exact model</h2>
-        <p style="color:var(--mut);font-size:13px;margin-bottom:10px">The sliders use illustrative assumptions. With these internal inputs, the model becomes a city-level planning tool.</p>
+        <p style="color:var(--mut);font-size:13px;margin-bottom:10px">The sliders use outside-in estimates. With these internal inputs, the model becomes a city-level planning tool.</p>
         <table><thead><tr><th>Input</th><th style="text-align:left">Detail</th><th style="text-align:left">Why it matters</th></tr></thead><tbody><tr><td>Actual sales by country, brand and month</td><td style="text-align:left">HAVAL, TANK, POER, WEY, ORA</td><td style="text-align:left">Replaces the illustrative sales base and country split</td></tr><tr><td>Vehicles in operation by model year</td><td style="text-align:left">Registration or warranty data</td><td style="text-align:left">Exact service demand instead of a 6-year estimate</td></tr><tr><td>Workshops by city, with bays and opening hours</td><td style="text-align:left">Per distributor</td><td style="text-align:left">Pinpoints which cities fill up first, not just countries</td></tr><tr><td>Technicians by workshop and skill level</td><td style="text-align:left">Including NEV and Hi4 hybrid certified</td><td style="text-align:left">Capacity is limited by people, not only bays</td></tr><tr><td>Labour hours by job type</td><td style="text-align:left">Periodic service, repair, warranty, bodyshop</td><td style="text-align:left">Turns visits into real bay hours</td></tr><tr><td>Dealer retention by vehicle age</td><td style="text-align:left">Year 1 to year 6</td><td style="text-align:left">Shows when customers start leaving for outside garages</td></tr><tr><td>Current appointment lead time and walk-in share</td><td style="text-align:left">By workshop</td><td style="text-align:left">Calibrates the wait-time curve</td></tr><tr><td>Parts fill rate and VOR (vehicle off road) cases</td><td style="text-align:left">By country</td><td style="text-align:left">Parts delays add hidden capacity loss</td></tr><tr><td>Warranty claims and recall volumes</td><td style="text-align:left">By model</td><td style="text-align:left">Extra workshop load, especially in launch years</td></tr><tr><td>New-energy (HEV, PHEV, EV) share of sales</td><td style="text-align:left">By country and year</td><td style="text-align:left">Different service intervals and skills</td></tr><tr><td>Planned new workshops and expansions</td><td style="text-align:left">Location and opening date</td><td style="text-align:left">Replaces the flat 6 per year assumption</td></tr><tr><td>Service revenue per visit and CSI or NPS by workshop</td><td style="text-align:left">By country</td><td style="text-align:left">Links capacity to revenue and customer experience</td></tr></tbody></table>
       </div>
     </div>
   </div>
 
   <div class="foot">
-    <b>How it works.</b> Vehicles in operation = sales of the last six years. Service demand = vehicles × visits per year × dealer retention. Capacity = workshops × bays × 4 visits per bay per day × 300 days. When utilisation passes 90%, wait times rise steeply and a share of customers moves to outside garages, and rarely comes back. Revenue at stake uses AED 650 per visit.<br>
-    <b>Data.</b> Public figures: GWM Middle East growth of 42% and a GCC network of 95 showrooms and 93 workshops (Dec 2026 press coverage); Chinese brands at about 31% of UAE new-car sales in H1 2026. Sales base, history, country split and workshop split are illustrative assumptions, built to be replaced with internal numbers.<br>
+    <b>How it works.</b> Vehicles in operation = sales of the last six years. Service demand = vehicles × visits per year × dealer retention. Capacity = workshops × GWM bays × 3 visits per bay per day × 300 days (many workshops share space with other brands). When utilisation passes 90%, wait times rise steeply and a share of customers moves to outside garages, and rarely comes back. Revenue at stake uses AED 650 per visit.<br>
+    <b>Data.</b> Public figures: GWM Middle East growth of 42% and a GCC network of 95 showrooms and 93 workshops (Dec 2026 press coverage); Haval +48% in Saudi Arabia in H1 2026 (market −23.5%); all Chinese brands sold 47,728 cars in Saudi Arabia in H1 2025. The 2026 sales base (about 60,000) is an outside-in estimate from these figures; history is set so 2025→2026 growth matches the reported 42%. Country and workshop splits are illustrative, built to be replaced with internal numbers.<br>
     <a href="GCC_aftersales_stress_test_data.csv" download style="color:#2fd3a7;font-weight:600">Download the backup data (CSV)</a><br><b>Independent concept</b> by Abhinav Sharma, aftersales and AI operations (13 years, Maruti Suzuki and Hyundai). Not affiliated with or endorsed by GWM or its distributors. abhiscience.github.io · +971 55 848 9921
   </div>
 </div>
@@ -124,10 +124,10 @@ const $=id=>document.getElementById(id);
 // illustrative country split: share of sales, share of workshops, tile position
 const C=[
  {k:"KSA",n:"Saudi Arabia",s:.50,w:44,x:40,y:90,wd:170,h:150},
- {k:"UAE",n:"UAE",s:.20,w:20,x:300,y:150,wd:90,h:60},
+ {k:"UAE",n:"UAE",s:.20,w:22,x:300,y:150,wd:90,h:60},
  {k:"KW",n:"Kuwait",s:.09,w:8,x:150,y:20,wd:70,h:50},
- {k:"QA",n:"Qatar",s:.08,w:8,x:240,y:110,wd:50,h:40},
- {k:"OM",n:"Oman",s:.08,w:8,x:300,y:220,wd:100,h:60},
+ {k:"QA",n:"Qatar",s:.08,w:7,x:240,y:110,wd:50,h:40},
+ {k:"OM",n:"Oman",s:.08,w:7,x:300,y:220,wd:100,h:60},
  {k:"BH",n:"Bahrain",s:.05,w:5,x:230,y:60,wd:50,h:36}
 ];
 const HIST=[0.35,0.45,0.55,0.70]; // 2022-2025 as share of 2026 base (illustrative)
@@ -141,7 +141,7 @@ function model(p){
   const sales=[];HIST.forEach(h=>sales.push(p.base*h));
   YRS.forEach((y,i)=>sales.push(i==0?p.base:sales[sales.length-1]*(1+p.g)));
   const ret=Math.min(.95,p.ret+(p.sp?.10:0));
-  const perBayDay=4*(p.ai?1.12:1);
+  const perBayDay=3*(p.ai?1.12:1);
   const bays=p.bay+(p.exp?2*1.5:0); // express bays turn 1.5x faster
   const out=[];let addW=0;
   YRS.forEach((y,i)=>{
@@ -183,11 +183,11 @@ function draw(){
   // table
   $('tbl').querySelector('tbody').innerHTML=r.rows.map(c=>`<tr><td>${c.n}</td><td>${fmt(c.vio)}</td><td>${Math.round(c.ws)}</td><td style="color:${col(c.u)}">${Math.round(c.u*100)}%</td><td>${c.wait.toFixed(1)}</td><td>${c.need}</td></tr>`).join('');
   // verdict
-  const first=M.find(m=>m.u>=.9),firstC={};M.forEach(m=>m.rows.forEach(x=>{if(x.u>=.9&&!firstC[x.k])firstC[x.k]=m.y}));
+  const first=M.find(m=>m.u>=.9)||{y:'after 2031'},firstC={};M.forEach(m=>m.rows.forEach(x=>{if(x.u>=.9&&!firstC[x.k])firstC[x.k]=m.y}));
   const totalLost=M.reduce((a,m)=>a+m.lost,0),rev=M.reduce((a,m)=>a+m.lost*p.vis*650*3,0);
   const order=Object.entries(firstC).sort((a,b)=>a[1]-b[1]).map(e=>e[0]+' '+e[1]).join(', ');
-  $('verdict').innerHTML=first
-   ?`<b>Network hits its limit in ${first.y}.</b> First markets over 90%: ${order}. By 2031 about <b>${fmt(totalLost)}</b> customers drift to outside garages, roughly <b>AED ${fmt(rev)}</b> of service revenue over their remaining ownership. Keeping every market at 80% needs about <b>${M[5].need}</b> workshops by 2031 (vs ${Math.round(M[5].ws)} planned). Try the levers.`
+  $('verdict').innerHTML=Object.keys(firstC).length
+   ?`<b>First markets hit their limit in ${Math.min(...Object.values(firstC))}; the GCC network as a whole by ${first.y}.</b> Markets over 90%: ${order}. By 2031 about <b>${fmt(totalLost)}</b> customers drift to outside garages, roughly <b>AED ${fmt(rev)}</b> of service revenue over their remaining ownership. Keeping every market at 80% needs about <b>${M[5].need}</b> workshops by 2031 (vs ${Math.round(M[5].ws)} planned). Try the levers.`
    :`<b>The network holds through 2031</b> with these settings. Peak utilisation ${Math.round(Math.max(...M.map(m=>m.u))*100)}%. ${M[5].need} workshops would keep every market at 80% in 2031.`;
 }
 document.querySelectorAll('input').forEach(i=>i.addEventListener('input',draw));

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will the service network keep up? GCC aftersales stress test 2026–2031</title>
+<style>
+:root{--bg:#0e1116;--card:#161b22;--line:#2a313c;--ink:#e8edf3;--mut:#9aa6b2;--acc:#2fd3a7;--warn:#f5b041;--bad:#ef5b5b;--blue:#5aa9ff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 40px}
+.kicker{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--acc);text-transform:uppercase}
+h1{font-size:clamp(26px,3.6vw,40px);line-height:1.1;margin:10px 0 8px;letter-spacing:-.02em}
+.lead{color:var(--mut);max-width:62em}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mut)}
+.fact b{color:var(--ink);font-size:16px;margin-right:4px}
+.grid{display:grid;grid-template-columns:320px 1fr;gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--acc);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.ctl{margin-bottom:14px}
+.ctl label{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:4px}
+.ctl label span{color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.tog{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:8px 0;color:var(--ink);cursor:pointer}
+.tog input{margin-top:3px;accent-color:var(--acc)}
+.tog small{display:block;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#0f141a;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi .v{font:700 24px/1.1 ui-monospace,Menlo,Consolas,monospace}
+.kpi .l{font-size:12px;color:var(--mut);margin-top:4px}
+.yearbar{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.yearbar button{background:var(--acc);color:#04241b;border:0;border-radius:999px;font-weight:700;padding:7px 14px;cursor:pointer}
+.yearbar .yr{font:700 28px ui-monospace,Menlo,Consolas,monospace;min-width:70px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+svg text{font-family:ui-monospace,Menlo,Consolas,monospace}
+.tile{cursor:default}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:500}
+.verdict{margin-top:14px;padding:12px 14px;border-left:3px solid var(--acc);background:#0f141a;border-radius:8px;font-size:14px}
+.foot{margin-top:22px;color:var(--mut);font-size:12.5px;line-height:1.6}
+.foot b{color:var(--ink)}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Independent concept · GCC aftersales stress test</div>
+  <h1>Sales are growing fast. Will the service network keep up?</h1>
+  <p class="lead">Every car sold today becomes a service visit for the next five years. This model rolls vehicle sales forward into vehicles in operation, turns them into workshop demand by country, and shows the year each market runs out of service capacity, what that costs in customers, and which levers fix it. Move the sliders, press play.</p>
+
+  <div class="facts">
+    <div class="fact"><b>+42%</b>GWM Middle East growth, year on year</div>
+    <div class="fact"><b>95</b>showrooms in the GCC</div>
+    <div class="fact"><b>93</b>service workshops in the GCC</div>
+    <div class="fact"><b>~31%</b>Chinese brands' share of UAE new cars, H1 2026</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Assumptions</h2>
+      <div class="ctl"><label>2026 GCC sales (units) <span id="v_base"></span></label><input id="base" type="range" min="40000" max="200000" step="5000" value="100000"></div>
+      <div class="ctl"><label>Annual sales growth 2027–2031 <span id="v_g"></span></label><input id="g" type="range" min="0" max="50" step="1" value="25"></div>
+      <div class="ctl"><label>Customers who service at the dealer <span id="v_ret"></span></label><input id="ret" type="range" min="30" max="90" step="1" value="60"></div>
+      <div class="ctl"><label>Visits per vehicle per year <span id="v_vis"></span></label><input id="vis" type="range" min="1" max="3" step="0.1" value="1.8"></div>
+      <div class="ctl"><label>Bays per workshop <span id="v_bay"></span></label><input id="bay" type="range" min="4" max="20" step="1" value="6"></div>
+      <div class="ctl"><label>New workshops per year (GCC) <span id="v_new"></span></label><input id="nw" type="range" min="0" max="30" step="1" value="6"></div>
+      <h2 style="margin-top:18px">Levers</h2>
+      <label class="tog"><input type="checkbox" id="l_ai"><span>AI booking and bay scheduling<small>+12% throughput per bay (smoother load, fewer idle hours)</small></span></label>
+      <label class="tog"><input type="checkbox" id="l_exp"><span>Express service lanes<small>2 quick-service bays per workshop for routine visits</small></span></label>
+      <label class="tog"><input type="checkbox" id="l_mob"><span>Mobile service vans<small>serve 15% of routine visits at home or work</small></span></label>
+      <label class="tog"><input type="checkbox" id="l_ret"><span>Service plans with every sale<small>+10 points dealer retention</small></span></label>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="yearbar"><button id="play">Play</button><span class="yr" id="yr">2026</span><input id="year" type="range" min="2026" max="2031" step="1" value="2026" style="flex:1"></div>
+        <div class="kpis">
+          <div class="kpi"><div class="v" id="k_vio">0</div><div class="l">Vehicles in operation (under 6 yrs)</div></div>
+          <div class="kpi"><div class="v" id="k_util">0</div><div class="l">GCC workshop utilisation</div></div>
+          <div class="kpi"><div class="v" id="k_wait">0</div><div class="l">Days to get a service slot</div></div>
+          <div class="kpi"><div class="v" id="k_lost">0</div><div class="l">Customers lost to outside garages this year</div></div>
+        </div>
+        <div class="two">
+          <div>
+            <svg id="map" viewBox="0 0 420 300" width="100%"></svg>
+            <div class="legend"><span><i style="background:var(--acc)"></i>under 75%</span><span><i style="background:var(--warn)"></i>75–90%</span><span><i style="background:var(--bad)"></i>over 90%: customers start leaving</span></div>
+          </div>
+          <div><svg id="chart" viewBox="0 0 440 300" width="100%"></svg>
+            <div class="legend"><span><i style="background:var(--blue)"></i>Service demand (visits)</span><span><i style="background:var(--acc)"></i>Workshop capacity</span></div>
+          </div>
+        </div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h2>By country, selected year</h2>
+        <table id="tbl"><thead><tr><th>Market</th><th>Vehicles in operation</th><th>Workshops</th><th>Utilisation</th><th>Wait (days)</th><th>Workshops needed for 80%</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>How it works.</b> Vehicles in operation = sales of the last six years. Service demand = vehicles × visits per year × dealer retention. Capacity = workshops × bays × 4 visits per bay per day × 300 days. When utilisation passes 90%, wait times rise steeply and a share of customers moves to outside garages, and rarely comes back. Revenue at stake uses AED 650 per visit.<br>
+    <b>Data.</b> Public figures: GWM Middle East growth of 42% and a GCC network of 95 showrooms and 93 workshops (Dec 2026 press coverage); Chinese brands at about 31% of UAE new-car sales in H1 2026. Sales base, history, country split and workshop split are illustrative assumptions, built to be replaced with internal numbers.<br>
+    <a href="GCC_aftersales_stress_test_data.csv" download style="color:#2fd3a7;font-weight:600">Download the backup data (CSV)</a><br><b>Independent concept</b> by Abhinav Sharma, aftersales and AI operations (13 years, Maruti Suzuki and Hyundai). Not affiliated with or endorsed by GWM or its distributors. abhiscience.github.io · +971 55 848 9921
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+// illustrative country split: share of sales, share of workshops, tile position
+const C=[
+ {k:"KSA",n:"Saudi Arabia",s:.50,w:44,x:40,y:90,wd:170,h:150},
+ {k:"UAE",n:"UAE",s:.20,w:20,x:300,y:150,wd:90,h:60},
+ {k:"KW",n:"Kuwait",s:.09,w:8,x:150,y:20,wd:70,h:50},
+ {k:"QA",n:"Qatar",s:.08,w:8,x:240,y:110,wd:50,h:40},
+ {k:"OM",n:"Oman",s:.08,w:8,x:300,y:220,wd:100,h:60},
+ {k:"BH",n:"Bahrain",s:.05,w:5,x:230,y:60,wd:50,h:36}
+];
+const HIST=[0.35,0.45,0.55,0.70]; // 2022-2025 as share of 2026 base (illustrative)
+const YRS=[2026,2027,2028,2029,2030,2031];
+function P(){return{base:+$('base').value,g:+$('g').value/100,ret:+$('ret').value/100,vis:+$('vis').value,bay:+$('bay').value,nw:+$('nw').value,
+ ai:$('l_ai').checked,exp:$('l_exp').checked,mob:$('l_mob').checked,sp:$('l_ret').checked}}
+function fmt(n){return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?Math.round(n/1e3)+'k':Math.round(n)}
+function waitDays(u){return u<.6?1:u<.97?Math.max(1,0.6/(1-u)):Math.min(30,0.6/0.03+(u-.97)*200)}
+function leak(u){return Math.max(0,Math.min(.35,(u-.9)*1.0))}
+function model(p){
+  const sales=[];HIST.forEach(h=>sales.push(p.base*h));
+  YRS.forEach((y,i)=>sales.push(i==0?p.base:sales[sales.length-1]*(1+p.g)));
+  const ret=Math.min(.95,p.ret+(p.sp?.10:0));
+  const perBayDay=4*(p.ai?1.12:1);
+  const bays=p.bay+(p.exp?2*1.5:0); // express bays turn 1.5x faster
+  const out=[];let addW=0;
+  YRS.forEach((y,i)=>{
+    const idx=4+i, vio=sales.slice(Math.max(0,idx-5),idx+1).reduce((a,b)=>a+b,0);
+    if(i>0)addW+=p.nw;
+    let demand=vio*p.vis*ret*(p.mob?.85:1);
+    const rows=C.map(c=>{
+      const w=c.w+addW*c.s, cap=w*bays*perBayDay*300, d=demand*c.s, u=d/cap;
+      return{...c,vio:vio*c.s,ws:w,cap,d,u,wait:waitDays(u),need:Math.ceil(d/(bays*perBayDay*300*.8)),lost:d*leak(u)/p.vis};
+    });
+    const cap=rows.reduce((a,r)=>a+r.cap,0),lost=rows.reduce((a,r)=>a+r.lost,0);
+    out.push({y,vio,demand,cap,u:demand/cap,rows,lost,ws:93+addW,wait:rows.reduce((a,r)=>a+r.wait*r.s,0),need:rows.reduce((a,r)=>a+r.need,0)});
+  });
+  return out;
+}
+function col(u){return u<.75?'#2fd3a7':u<.9?'#f5b041':'#ef5b5b'}
+function draw(){
+  const p=P();
+  $('v_base').textContent=fmt(p.base);$('v_g').textContent=Math.round(p.g*100)+'%';$('v_ret').textContent=Math.round(p.ret*100)+'%';
+  $('v_vis').textContent=p.vis.toFixed(1);$('v_bay').textContent=p.bay;$('v_new').textContent=p.nw;
+  const M=model(p),yi=+$('year').value-2026,r=M[yi];$('yr').textContent=r.y;
+  $('k_vio').textContent=fmt(r.vio);$('k_util').textContent=Math.round(r.u*100)+'%';$('k_util').style.color=col(r.u);
+  $('k_wait').textContent=r.wait.toFixed(1);$('k_lost').textContent=fmt(r.lost);$('k_lost').style.color=r.lost>0?'#ef5b5b':'#e8edf3';
+  // map
+  let s='<rect x="0" y="0" width="420" height="300" fill="#0f141a" rx="10"/><text x="14" y="22" fill="#9aa6b2" font-size="11">GCC · utilisation '+r.y+'</text>';
+  r.rows.forEach(c=>{s+=`<g class="tile"><title>${c.n}: ${Math.round(c.u*100)}% utilised, ${c.wait.toFixed(1)} days wait</title><rect x="${c.x}" y="${c.y}" width="${c.wd}" height="${c.h}" rx="8" fill="${col(c.u)}" fill-opacity=".85"/><text x="${c.x+8}" y="${c.y+18}" fill="#0b0f14" font-size="12" font-weight="700">${c.k}</text><text x="${c.x+8}" y="${c.y+34}" fill="#0b0f14" font-size="12">${Math.round(c.u*100)}%</text></g>`});
+  $('map').innerHTML=s;
+  // chart
+  const W=440,H=300,L=46,B=30,T=16,R=12,mx=Math.max(...M.map(m=>Math.max(m.demand,m.cap)))*1.1;
+  const X=i=>L+i*(W-L-R)/5,Y=v=>H-B-(v/mx)*(H-B-T);
+  let c=`<rect x="0" y="0" width="${W}" height="${H}" fill="#0f141a" rx="10"/>`;
+  for(let k=0;k<=4;k++){const v=mx*k/4;c+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a313c"/><text x="${L-6}" y="${Y(v)+4}" fill="#9aa6b2" font-size="10" text-anchor="end">${fmt(v)}</text>`}
+  YRS.forEach((y,i)=>c+=`<text x="${X(i)}" y="${H-10}" fill="#9aa6b2" font-size="10" text-anchor="middle">${y}</text>`);
+  const line=(f,clr)=>`<polyline fill="none" stroke="${clr}" stroke-width="3" points="${M.map((m,i)=>X(i)+','+Y(f(m))).join(' ')}"/>`;
+  c+=line(m=>m.cap,'#2fd3a7')+line(m=>m.demand,'#5aa9ff');
+  c+=`<line x1="${X(yi)}" x2="${X(yi)}" y1="${T}" y2="${H-B}" stroke="#e8edf3" stroke-dasharray="3 4" opacity=".5"/>`;
+  M.forEach((m,i)=>{c+=`<circle cx="${X(i)}" cy="${Y(m.demand)}" r="${i==yi?5:3}" fill="#5aa9ff"/>`});
+  $('chart').innerHTML=c;
+  // table
+  $('tbl').querySelector('tbody').innerHTML=r.rows.map(c=>`<tr><td>${c.n}</td><td>${fmt(c.vio)}</td><td>${Math.round(c.ws)}</td><td style="color:${col(c.u)}">${Math.round(c.u*100)}%</td><td>${c.wait.toFixed(1)}</td><td>${c.need}</td></tr>`).join('');
+  // verdict
+  const first=M.find(m=>m.u>=.9),firstC={};M.forEach(m=>m.rows.forEach(x=>{if(x.u>=.9&&!firstC[x.k])firstC[x.k]=m.y}));
+  const totalLost=M.reduce((a,m)=>a+m.lost,0),rev=M.reduce((a,m)=>a+m.lost*p.vis*650*3,0);
+  const order=Object.entries(firstC).sort((a,b)=>a[1]-b[1]).map(e=>e[0]+' '+e[1]).join(', ');
+  $('verdict').innerHTML=first
+   ?`<b>Network hits its limit in ${first.y}.</b> First markets over 90%: ${order}. By 2031 about <b>${fmt(totalLost)}</b> customers drift to outside garages, roughly <b>AED ${fmt(rev)}</b> of service revenue over their remaining ownership. Keeping every market at 80% needs about <b>${M[5].need}</b> workshops by 2031 (vs ${Math.round(M[5].ws)} planned). Try the levers.`
+   :`<b>The network holds through 2031</b> with these settings. Peak utilisation ${Math.round(Math.max(...M.map(m=>m.u))*100)}%. ${M[5].need} workshops would keep every market at 80% in 2031.`;
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',draw));
+let t=null;$('play').onclick=()=>{if(t){clearInterval(t);t=null;$('play').textContent='Play';return}
+ $('play').textContent='Pause';$('year').value=2026;draw();t=setInterval(()=>{const y=+$('year').value;if(y>=2031){clearInterval(t);t=null;$('play').textContent='Play';return}$('year').value=y+1;draw()},1100)};
+draw();
+</script>
+</body>
+</html>

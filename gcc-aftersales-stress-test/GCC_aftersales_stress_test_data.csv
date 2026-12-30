@@ -1,0 +1,103 @@
+GCC aftersales stress test 2026-2031 - backup data. Independent concept by Abhinav Sharma; not affiliated with GWM or its distributors.
+
+SECTION 1 - PUBLIC FIGURES,Value,Source
+"GWM Middle East growth, year on year",42%,"Dubicars / EVLife coverage of GWM Dubai flagship showroom opening, Dec 2026"
+GWM GCC showrooms,95,Same coverage
+GWM GCC service workshops,93,Same coverage
+"Chinese brands share of UAE new-car market, H1 2026",~31%,"Cartea market data, cited on LinkedIn, 2026"
+"Chinese brands share of Saudi market, H1 2026 (Haval in top 10)",13.4%,"AutoPunditz, Saudi auto market H1 2026"
+
+"SECTION 2 - ASSUMPTIONS (illustrative, replace with internal data)",Value,Note
+2026 GCC sales (units),"100,000",Adjustable in simulator
+Sales 2022-2025 as share of 2026,"35%, 45%, 55%, 70%",Builds vehicles in operation
+Annual sales growth 2027-2031,25%,Adjustable
+Vehicles in operation,Sales of last 6 years,Warranty and dealer-loyal window
+Dealer service retention,60%,Adjustable
+Service visits per vehicle per year,1.8,Adjustable
+Bays per workshop,6,Adjustable
+Visits per bay per day,4,Includes repairs and bodyshop mix
+Working days per year,300,
+New workshops per year,6,Adjustable
+Country split of sales,"KSA 50%, UAE 20%, Kuwait 9%, Qatar 8%, Oman 8%, Bahrain 5%",Illustrative
+Country split of 93 workshops,"KSA 44, UAE 20, Kuwait 8, Qatar 8, Oman 8, Bahrain 5",Illustrative
+Customer leakage,"Starts above 90% utilisation, up to 35% of demand",Customers moving to outside garages
+Revenue per visit,AED 650,Used for revenue at stake
+Lever: AI booking and scheduling,+12% bay throughput,
+Lever: express lanes,+2 quick bays per workshop at 1.5x turn,
+Lever: mobile service vans,15% of routine visits served off-site,
+Lever: service plans with every sale,+10 points dealer retention,
+
+SECTION 3 - RESULTS BY YEAR AND COUNTRY
+Scenario,Year,Market,Vehicles in operation,Workshops,Service visits demanded,Workshop capacity (visits),Utilisation,Wait to service slot (days),Workshops needed for 80%,Customers lost to outside garages
+Base case (no levers),2026,Saudi Arabia,152500,44,164700,316800,52%,1.0,29,0
+Base case (no levers),2026,UAE,61000,20,65880,144000,46%,1.0,12,0
+Base case (no levers),2026,Kuwait,27450,8,29646,57600,51%,1.0,6,0
+Base case (no levers),2026,Qatar,24400,8,26352,57600,46%,1.0,5,0
+Base case (no levers),2026,Oman,24400,8,26352,57600,46%,1.0,5,0
+Base case (no levers),2026,Bahrain,15250,5,16470,36000,46%,1.0,3,0
+Base case (no levers),2027,Saudi Arabia,215000,47,232200,338400,69%,1.9,41,0
+Base case (no levers),2027,UAE,86000,21.2,92880,152640,61%,1.5,17,0
+Base case (no levers),2027,Kuwait,38700,8.5,41796,61488,68%,1.9,8,0
+Base case (no levers),2027,Qatar,34400,8.5,37152,61056,61%,1.5,7,0
+Base case (no levers),2027,Oman,34400,8.5,37152,61056,61%,1.5,7,0
+Base case (no levers),2027,Bahrain,21500,5.3,23220,38160,61%,1.5,5,0
+Base case (no levers),2028,Saudi Arabia,275625,50,297675,360000,83%,3.5,52,0
+Base case (no levers),2028,UAE,110250,22.4,119070,161280,74%,2.3,21,0
+Base case (no levers),2028,Kuwait,49612,9.1,53582,65376,82%,3.3,10,0
+Base case (no levers),2028,Qatar,44100,9.0,47628,64512,74%,2.3,9,0
+Base case (no levers),2028,Oman,44100,9.0,47628,64512,74%,2.3,9,0
+Base case (no levers),2028,Bahrain,27562,5.6,29768,40320,74%,2.3,6,0
+Base case (no levers),2029,Saudi Arabia,350781,53,378844,381600,99%,24.6,66,19527
+Base case (no levers),2029,UAE,140312,23.6,151538,169920,89%,5.5,27,0
+Base case (no levers),2029,Kuwait,63141,9.6,68192,69264,98%,22.9,12,3202
+Base case (no levers),2029,Qatar,56125,9.4,60615,67968,89%,5.5,11,0
+Base case (no levers),2029,Oman,56125,9.4,60615,67968,89%,5.5,11,0
+Base case (no levers),2029,Bahrain,35078,5.9,37884,42480,89%,5.5,7,0
+Base case (no levers),2030,Saudi Arabia,445352,56,480980,403200,119%,30.0,84,78268
+Base case (no levers),2030,UAE,178141,24.8,192392,178560,108%,30.0,34,18968
+Base case (no levers),2030,Kuwait,80163,10.2,86576,73152,118%,30.0,16,13636
+Base case (no levers),2030,Qatar,71256,9.9,76957,71424,108%,30.0,14,7587
+Base case (no levers),2030,Oman,71256,9.9,76957,71424,108%,30.0,14,7587
+Base case (no levers),2030,Bahrain,44535,6.2,48098,44640,108%,30.0,9,4742
+Base case (no levers),2031,Saudi Arabia,562939,59,607975,424800,143%,30.0,106,118217
+Base case (no levers),2031,UAE,225176,26,243190,187200,130%,30.0,43,47287
+Base case (no levers),2031,Kuwait,101329,10.7,109435,77040,142%,30.0,19,21279
+Base case (no levers),2031,Qatar,90070,10.4,97276,74880,130%,30.0,17,18915
+Base case (no levers),2031,Oman,90070,10.4,97276,74880,130%,30.0,17,18915
+Base case (no levers),2031,Bahrain,56294,6.5,60797,46800,130%,30.0,11,11822
+All levers on,2026,Saudi Arabia,152500,44,163328,532224,31%,1.0,17,0
+All levers on,2026,UAE,61000,20,65331,241920,27%,1.0,7,0
+All levers on,2026,Kuwait,27450,8,29399,96768,30%,1.0,4,0
+All levers on,2026,Qatar,24400,8,26132,96768,27%,1.0,3,0
+All levers on,2026,Oman,24400,8,26132,96768,27%,1.0,3,0
+All levers on,2026,Bahrain,15250,5,16333,60480,27%,1.0,2,0
+All levers on,2027,Saudi Arabia,215000,47,230265,568512,41%,1.0,24,0
+All levers on,2027,UAE,86000,21.2,92106,256435,36%,1.0,10,0
+All levers on,2027,Kuwait,38700,8.5,41448,103300,40%,1.0,5,0
+All levers on,2027,Qatar,34400,8.5,36842,102574,36%,1.0,4,0
+All levers on,2027,Oman,34400,8.5,36842,102574,36%,1.0,4,0
+All levers on,2027,Bahrain,21500,5.3,23026,64109,36%,1.0,3,0
+All levers on,2028,Saudi Arabia,275625,50,295194,604800,49%,1.0,31,0
+All levers on,2028,UAE,110250,22.4,118078,270950,44%,1.0,13,0
+All levers on,2028,Kuwait,49612,9.1,53135,109832,48%,1.0,6,0
+All levers on,2028,Qatar,44100,9.0,47231,108380,44%,1.0,5,0
+All levers on,2028,Oman,44100,9.0,47231,108380,44%,1.0,5,0
+All levers on,2028,Bahrain,27562,5.6,29519,67738,44%,1.0,4,0
+All levers on,2029,Saudi Arabia,350781,53,375687,641088,59%,1.0,39,0
+All levers on,2029,UAE,140312,23.6,150275,285466,53%,1.0,16,0
+All levers on,2029,Kuwait,63141,9.6,67624,116364,58%,1.0,7,0
+All levers on,2029,Qatar,56125,9.4,60110,114186,53%,1.0,7,0
+All levers on,2029,Oman,56125,9.4,60110,114186,53%,1.0,7,0
+All levers on,2029,Bahrain,35078,5.9,37569,71366,53%,1.0,4,0
+All levers on,2030,Saudi Arabia,445352,56,476972,677376,70%,2.0,50,0
+All levers on,2030,UAE,178141,24.8,190789,299981,64%,1.6,20,0
+All levers on,2030,Kuwait,80163,10.2,85855,122895,70%,2.0,9,0
+All levers on,2030,Qatar,71256,9.9,76315,119992,64%,1.6,8,0
+All levers on,2030,Oman,71256,9.9,76315,119992,64%,1.6,8,0
+All levers on,2030,Bahrain,44535,6.2,47697,74995,64%,1.6,5,0
+All levers on,2031,Saudi Arabia,562939,59,602908,713664,84%,3.9,63,0
+All levers on,2031,UAE,225176,26,241163,314496,77%,2.6,25,0
+All levers on,2031,Kuwait,101329,10.7,108523,129427,84%,3.7,12,0
+All levers on,2031,Qatar,90070,10.4,96465,125798,77%,2.6,10,0
+All levers on,2031,Oman,90070,10.4,96465,125798,77%,2.6,10,0
+All levers on,2031,Bahrain,56294,6.5,60291,78624,77%,2.6,7,0

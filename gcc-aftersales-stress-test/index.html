@@ -52,7 +52,7 @@ th{color:var(--mut);font-weight:500}
 </head>
 <body>
 <div class="wrap">
-  <div class="kicker">Independent concept · GCC aftersales stress test <a href="pockets.html" style="color:#9aa6b2;text-decoration:none;margin-left:10px">City pocket analysis →</a></div>
+  <div class="kicker"><a href="../gcc-growth-lab/" style="color:#2fd3a7;text-decoration:none">GCC Growth Lab</a> · Service stress test <a href="pockets.html" style="color:#9aa6b2;text-decoration:none;margin-left:10px">City pocket analysis →</a></div>
   <h1>Sales are growing fast. Will the service network keep up?</h1>
   <p class="lead">Every car sold today becomes a service visit for the next five years. This model rolls vehicle sales forward into vehicles in operation, turns them into workshop demand by country, and shows the year each market runs out of service capacity, what that costs in customers, and which levers fix it. Move the sliders, press play.</p>
 
@@ -70,6 +70,7 @@ th{color:var(--mut);font-weight:500}
       <div class="ctl"><label>Annual sales growth 2027–2031 <span id="v_g"></span></label><input id="g" type="range" min="0" max="50" step="1" value="15"></div>
       <div class="ctl"><label>Customers who service at the dealer <span id="v_ret"></span></label><input id="ret" type="range" min="30" max="90" step="1" value="60"></div>
       <div class="ctl"><label>Visits per vehicle per year <span id="v_vis"></span></label><input id="vis" type="range" min="1" max="3" step="0.1" value="1.8"></div>
+      <div class="ctl"><label>Hybrid and EV share of sales by 2031 <span id="v_ev"></span></label><input id="ev" type="range" min="5" max="70" step="5" value="35"></div>
       <div class="ctl"><label>GWM bays per workshop <span id="v_bay"></span></label><input id="bay" type="range" min="2" max="12" step="1" value="4"></div>
       <div class="ctl"><label>New workshops per year (GCC) <span id="v_new"></span></label><input id="nw" type="range" min="0" max="30" step="1" value="6"></div>
       <h2 style="margin-top:18px">Levers</h2>
@@ -114,7 +115,7 @@ th{color:var(--mut);font-weight:500}
   </div>
 
   <div class="foot">
-    <b>How it works.</b> Vehicles in operation = sales of the last six years. Service demand = vehicles × visits per year × dealer retention. Capacity = workshops × GWM bays × 3 visits per bay per day × 300 days (many workshops share space with other brands). When utilisation passes 90%, wait times rise steeply and a share of customers moves to outside garages, and rarely comes back. Revenue at stake uses AED 650 per visit.<br>
+    <b>How it works.</b> Vehicles in operation = sales of the last six years. Service demand = vehicles × visits per year × dealer retention; hybrids and EVs need about 20% fewer visits on average but specialist technicians (one per 600 electrified vehicles). Capacity = workshops × GWM bays × 3 visits per bay per day × 300 days (many workshops share space with other brands). When utilisation passes 90%, wait times rise steeply and a share of customers moves to outside garages, and rarely comes back. Revenue at stake uses AED 650 per visit.<br>
     <b>Data.</b> Public figures: GWM Middle East growth of 42% and a GCC network of 95 showrooms and 93 workshops (Dec 2026 press coverage); Haval +48% in Saudi Arabia in H1 2026 (market −23.5%); all Chinese brands sold 47,728 cars in Saudi Arabia in H1 2025. The 2026 sales base (about 60,000) is an outside-in estimate from these figures; history is set so 2025→2026 growth matches the reported 42%. Country and workshop splits are illustrative, built to be replaced with internal numbers.<br>
     <a href="GCC_aftersales_stress_test_data.csv" download style="color:#2fd3a7;font-weight:600">Download the backup data (CSV)</a><br><b>Independent concept</b> by Abhinav Sharma, aftersales and AI operations (13 years, Maruti Suzuki and Hyundai). Not affiliated with or endorsed by GWM or its distributors. abhiscience.github.io · +971 55 848 9921
   </div>
@@ -134,7 +135,7 @@ const C=[
 const HIST=[0.35,0.45,0.55,0.70]; // 2022-2025 as share of 2026 base (illustrative)
 const YRS=[2026,2027,2028,2029,2030,2031];
 function P(){return{base:+$('base').value,g:+$('g').value/100,ret:+$('ret').value/100,vis:+$('vis').value,bay:+$('bay').value,nw:+$('nw').value,
- ai:$('l_ai').checked,exp:$('l_exp').checked,mob:$('l_mob').checked,sp:$('l_ret').checked}}
+ ev:+$('ev').value/100,ai:$('l_ai').checked,exp:$('l_exp').checked,mob:$('l_mob').checked,sp:$('l_ret').checked}}
 function fmt(n){return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?Math.round(n/1e3)+'k':Math.round(n)}
 function waitDays(u){return u<.6?1:u<.97?Math.max(1,0.6/(1-u)):Math.min(30,0.6/0.03+(u-.97)*200)}
 function leak(u){return Math.max(0,Math.min(.35,(u-.9)*1.0))}
@@ -148,13 +149,14 @@ function model(p){
   YRS.forEach((y,i)=>{
     const idx=4+i, vio=sales.slice(Math.max(0,idx-5),idx+1).reduce((a,b)=>a+b,0);
     if(i>0)addW+=p.nw;
-    let demand=vio*p.vis*ret*(p.mob?.85:1);
+    const eSh=(0.10+(p.ev-0.10)*i/5)*0.7,elec=vio*eSh;
+    let demand=vio*(1-eSh*0.2)*p.vis*ret*(p.mob?.85:1);
     const rows=C.map(c=>{
       const w=c.w+addW*c.s, cap=w*bays*perBayDay*300, d=demand*c.s, u=d/cap;
       return{...c,vio:vio*c.s,ws:w,cap,d,u,wait:waitDays(u),need:Math.ceil(d/(bays*perBayDay*300*.8)),lost:d*leak(u)/p.vis};
     });
     const cap=rows.reduce((a,r)=>a+r.cap,0),lost=rows.reduce((a,r)=>a+r.lost,0);
-    out.push({y,vio,demand,cap,u:demand/cap,rows,lost,ws:93+addW,wait:rows.reduce((a,r)=>a+r.wait*r.s,0),need:rows.reduce((a,r)=>a+r.need,0)});
+    out.push({y,vio,elec,tech:Math.ceil(elec/600),demand,cap,u:demand/cap,rows,lost,ws:93+addW,wait:rows.reduce((a,r)=>a+r.wait*r.s,0),need:rows.reduce((a,r)=>a+r.need,0)});
   });
   return out;
 }
@@ -162,7 +164,7 @@ function col(u){return u<.75?'#2fd3a7':u<.9?'#f5b041':'#ef5b5b'}
 function draw(){
   const p=P();
   $('v_base').textContent=fmt(p.base);$('v_g').textContent=Math.round(p.g*100)+'%';$('v_ret').textContent=Math.round(p.ret*100)+'%';
-  $('v_vis').textContent=p.vis.toFixed(1);$('v_bay').textContent=p.bay;$('v_new').textContent=p.nw;
+  $('v_vis').textContent=p.vis.toFixed(1);$('v_bay').textContent=p.bay;$('v_new').textContent=p.nw;$('v_ev').textContent=Math.round(p.ev*100)+'%';
   const M=model(p),yi=+$('year').value-2026,r=M[yi];$('yr').textContent=r.y;
   $('k_vio').textContent=fmt(r.vio);$('k_util').textContent=Math.round(r.u*100)+'%';$('k_util').style.color=col(r.u);
   $('k_wait').textContent=r.wait.toFixed(1);$('k_lost').textContent=fmt(r.lost);$('k_lost').style.color=r.lost>0?'#ef5b5b':'#e8edf3';
@@ -188,8 +190,8 @@ function draw(){
   const totalLost=M.reduce((a,m)=>a+m.lost,0),rev=M.reduce((a,m)=>a+m.lost*p.vis*650*3,0);
   const order=Object.entries(firstC).sort((a,b)=>a[1]-b[1]).map(e=>e[0]+' '+e[1]).join(', ');
   $('verdict').innerHTML=Object.keys(firstC).length
-   ?`<b>First markets hit their limit in ${Math.min(...Object.values(firstC))}; the GCC network as a whole by ${first.y}.</b> Markets over 90%: ${order}. By 2031 about <b>${fmt(totalLost)}</b> customers drift to outside garages, roughly <b>AED ${fmt(rev)}</b> of service revenue over their remaining ownership. Keeping every market at 80% needs about <b>${M[5].need}</b> workshops by 2031 (vs ${Math.round(M[5].ws)} planned). Try the levers.`
-   :`<b>The network holds through 2031</b> with these settings. Peak utilisation ${Math.round(Math.max(...M.map(m=>m.u))*100)}%. ${M[5].need} workshops would keep every market at 80% in 2031.`;
+   ?`<b>First markets hit their limit in ${Math.min(...Object.values(firstC))}; the GCC network as a whole by ${first.y}.</b> Markets over 90%: ${order}. By 2031 about <b>${fmt(totalLost)}</b> customers drift to outside garages, roughly <b>AED ${fmt(rev)}</b> of service revenue over their remaining ownership. Keeping every market at 80% needs about <b>${M[5].need}</b> workshops by 2031 (vs ${Math.round(M[5].ws)} planned), and about <b>${M[5].tech}</b> hybrid and EV-certified technicians. Try the levers.`
+   :`<b>The network holds through 2031</b> with these settings. Peak utilisation ${Math.round(Math.max(...M.map(m=>m.u))*100)}%. ${M[5].need} workshops would keep every market at 80% in 2031; plan for about ${M[5].tech} hybrid and EV-certified technicians.`;
 }
 document.querySelectorAll('input').forEach(i=>i.addEventListener('input',draw));
 let t=null;$('play').onclick=()=>{if(t){clearInterval(t);t=null;$('play').textContent='Play';return}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launch lab: test a new model before it goes live</title>
+<style>
+:root{--bg:#0e1116;--card:#161b22;--line:#2a313c;--ink:#e8edf3;--mut:#9aa6b2;--acc:#2fd3a7;--warn:#f5b041;--bad:#ef5b5b;--blue:#5aa9ff;--pur:#b48cff}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 40px}
+.kicker{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--acc);text-transform:uppercase}.kicker a{color:var(--mut);text-decoration:none;margin-left:10px}
+h1{font-size:clamp(26px,3.6vw,40px);line-height:1.1;margin:10px 0 8px;letter-spacing:-.02em}.lead{color:var(--mut);max-width:62em;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}
+.card h2{font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--acc);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:320px 1fr;gap:18px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.ctl{margin-bottom:13px}.ctl label{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:4px}.ctl label span{color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--pur)}select{width:100%;background:#0f141a;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.chips button{background:#0f141a;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12.5px;cursor:pointer}.chips button:hover{border-color:var(--pur)}
+.cks{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px}.cks label{display:flex;gap:5px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#0f141a;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.kpi .v{font:700 23px/1.1 ui-monospace,Menlo,Consolas,monospace}.kpi .l{font-size:12px;color:var(--mut);margin-top:4px}
+.verdict{padding:12px 14px;border-left:4px solid var(--acc);background:#0f141a;border-radius:8px;font-size:14px;margin-bottom:12px}
+svg text{font-family:ui-monospace,Menlo,Consolas,monospace}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:6px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:500}
+.foot{color:var(--mut);font-size:12.5px;line-height:1.6}.foot b{color:var(--ink)}.foot a{color:var(--acc)}
+</style></head><body><div class="wrap">
+<div class="kicker">GCC Growth Lab · Launch lab<a href="./">← all modules</a></div>
+<h1>Test a new model before it goes live.</h1>
+<p class="lead">Place a new model on the GCC SUV map, set its price and powertrain, and pick launch markets. The lab estimates the volume it could win, how much of it comes from GWM's own models, and what it adds to the service network. Try a preset or build your own.</p>
+
+<div class="card"><h2>GCC SUV product map, UAE starting prices</h2>
+<svg id="map" viewBox="0 0 1000 430" width="100%"></svg>
+<div class="legend"><span><i style="background:#2fd3a7"></i>GWM (Haval, Tank)</span><span><i style="background:#5aa9ff"></i>Japanese and Korean</span><span><i style="background:#f5b041"></i>Other Chinese brands</span><span><i style="background:#b48cff;outline:2px solid #fff"></i>Your test launch</span><span>Shaded bands = where GWM has no model today</span></div>
+</div>
+
+<div class="grid">
+ <div class="card"><h2>Your launch</h2>
+  <div class="chips"><button data-p="wey">WEY midsize PHEV</button><button data-p="ora">ORA compact EV</button><button data-p="tank4">Tank 400 hybrid</button><button data-p="h6cut">Haval H6 price cut</button></div>
+  <div class="ctl"><label>Name</label><select id="nm"><option>New GWM model</option><option>WEY midsize PHEV</option><option>ORA compact EV</option><option>Tank 400 hybrid</option><option>Haval H6, repriced</option></select></div>
+  <div class="ctl"><label>Starting price (AED) <span id="v_pr"></span></label><input id="pr" type="range" min="60000" max="260000" step="2500" value="149900"></div>
+  <div class="ctl"><label>Positioning: urban (1) to hard-core off-road (5) <span id="v_rg"></span></label><input id="rg" type="range" min="1" max="5" step="0.1" value="2.2"></div>
+  <div class="ctl"><label>Powertrain</label><select id="pt"><option value="petrol">Petrol</option><option value="hev">Hybrid (HEV)</option><option value="phev" selected>Plug-in hybrid (PHEV)</option><option value="ev">Electric (EV)</option></select></div>
+  <div class="ctl"><label>Equipment and value vs segment <span id="v_eq"></span></label><input id="eq" type="range" min="0.8" max="1.3" step="0.05" value="1.1"></div>
+  <div class="ctl"><label>Launch markets</label><div class="cks" id="mk"></div></div>
+  <div class="ctl"><label>Marketing push (share of voice) <span id="v_mp"></span></label><input id="mp" type="range" min="0.7" max="1.5" step="0.05" value="1"></div>
+ </div>
+ <div>
+  <div class="card"><h2>What the lab expects, first full year</h2>
+   <div class="kpis"><div class="kpi"><div class="v" id="k1"></div><div class="l">Units a year, GCC</div></div><div class="kpi"><div class="v" id="k2"></div><div class="l">Share of its segment</div></div><div class="kpi"><div class="v" id="k3"></div><div class="l">Taken from GWM's own models</div></div><div class="kpi"><div class="v" id="k4"></div><div class="l">Net new GWM sales</div></div></div>
+   <div class="verdict" id="verdict"></div>
+   <div class="two"><div><h2 style="margin-top:4px">Where the volume comes from</h2><svg id="src" viewBox="0 0 420 250" width="100%"></svg></div>
+   <div><h2 style="margin-top:4px">What it means for service, 3 years in</h2><table id="svc"></table></div></div>
+  </div>
+ </div>
+</div>
+
+<div class="foot"><b>Data.</b> UAE starting prices from public listings (DriveArabia, YallaMotor, Zigwheels, Dubicars, iCartea), checked December 2026; Haval prices are as listed before VAT. Positioning scores are analyst judgement. Segment volumes (GCC compact SUV 180k, midsize SUV 260k, off-road SUV 140k a year) and brand pull factors are outside-in estimates.<br>
+<b>Method.</b> Each model's pull = brand pull × price fit against the segment median × powertrain fit for the GCC × equipment. The new model takes share in proportion to its pull, and it takes that share mostly from models closest to it on price and positioning, which is how cannibalisation is estimated. Service impact uses the stress test's capacity rules (4 GWM bays × 3 visits a day × 300 days). An estimate to frame decisions, not a forecast; internal sales, pricing and clinic data would calibrate it.<br>
+<b>Independent concept</b> by Abhinav Sharma, built with AI. Not affiliated with or endorsed by GWM or its distributors. +971 55 848 9921</div>
+</div>
+<script>
+const M=[
+ ["Haval Jolion Pro","GWM",69900,1.6,"petrol"],["Haval Jolion Max","GWM",79900,1.7,"petrol"],["Haval H6 HEV","GWM",79900,1.9,"hev"],["Haval H6","GWM",89900,1.9,"petrol"],["Haval H7","GWM",99900,2.4,"petrol"],["Haval V7","GWM",109900,2.7,"hev"],["Haval H9","GWM",119900,3.6,"petrol"],["Tank 300","GWM",119900,4.3,"petrol"],["Tank 500","GWM",164900,3.9,"hev"],["Tank 700","GWM",220000,4.4,"hev"],
+ ["Toyota RAV4","JK",105900,2.1,"petrol"],["Hyundai Tucson","JK",96000,1.8,"petrol"],["Kia Sportage","JK",99700,1.8,"petrol"],["Nissan X-Trail","JK",101900,2.0,"petrol"],["Honda CR-V","JK",119000,1.9,"petrol"],["Toyota Fortuner","JK",128900,3.6,"petrol"],["Toyota Prado","JK",199900,4.2,"petrol"],["Nissan Patrol","JK",239900,4.3,"petrol"],
+ ["Jetour T2","CN",144000,4.0,"petrol"],["Jetour T1","CN",129000,3.6,"petrol"],["Jetour Dashing","CN",109000,1.6,"petrol"],["Chery Tiggo 8 Pro","CN",99900,1.8,"petrol"],["MG HS","CN",79900,1.6,"petrol"],["Geely Monjaro","CN",124000,1.8,"petrol"],["BYD Song Plus","CN",119900,1.8,"phev"],["BYD Atto 3","CN",119900,1.4,"ev"],["Geely Coolray","CN",75900,1.3,"petrol"],["Jaecoo J7","CN",82900,1.9,"petrol"]
+].map(r=>({n:r[0],g:r[1],p:r[2],r:r[3],pt:r[4]}));
+const BRAND={"Toyota":1.7,"Nissan":1.35,"Hyundai":1.2,"Kia":1.15,"Honda":1.1,"Haval":1.0,"Tank":1.15,"Jetour":1.15,"Chery":0.9,"MG":0.95,"Geely":0.9,"BYD":0.95,"Jaecoo":0.8};
+const PTF={petrol:1,hev:1.15,phev:1.08,ev:0.82},SEG={compact:180000,midsize:260000,offroad:140000};
+const MK=[["KSA",.50],["UAE",.20],["KW",.09],["QA",.08],["OM",.08],["BH",.05]];
+const PRE={wey:{nm:"WEY midsize PHEV",pr:159900,rg:2.2,pt:"phev",eq:1.15,mk:["KSA","UAE","QA","KW"],mp:1.1},ora:{nm:"ORA compact EV",pr:99900,rg:1.3,pt:"ev",eq:1.15,mk:["UAE","QA"],mp:1},tank4:{nm:"Tank 400 hybrid",pr:139900,rg:3.9,pt:"hev",eq:1.1,mk:["KSA","UAE","KW","QA","OM","BH"],mp:1},h6cut:{nm:"Haval H6, repriced",pr:74900,rg:1.9,pt:"hev",eq:1.1,mk:["KSA","UAE","KW","QA","OM","BH"],mp:1}};
+const $=i=>document.getElementById(i),fmt=n=>n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'k':Math.round(n);
+$('mk').innerHTML=MK.map(m=>`<label><input type="checkbox" value="${m[0]}" checked>${m[0]}</label>`).join('');
+const seg=(p,r)=>r>=3.3?'offroad':p<95000?'compact':'midsize';
+function pull(m,eq=1,mp=1,median){const b=BRAND[m.n.split(' ')[0]]||1;return b*Math.pow(median/m.p,1.4)*PTF[m.pt]*eq*mp}
+function S(){return{nm:$('nm').value,pr:+$('pr').value,rg:+$('rg').value,pt:$('pt').value,eq:+$('eq').value,mp:+$('mp').value,mk:[...document.querySelectorAll('#mk input:checked')].map(i=>i.value)}}
+function run(){
+ const s=S(),sg=seg(s.pr,s.rg),repl=s.nm.startsWith('Haval H6');
+ let pool=M.filter(m=>seg(m.p,m.r)==sg&&!(repl&&m.n==='Haval H6 HEV'));
+ const ps=pool.map(m=>m.p).sort((a,b)=>a-b),median=ps[Math.floor(ps.length/2)]||s.pr;
+ const nw={n:s.nm,g:'NEW',p:s.pr,r:s.rg,pt:s.pt};
+ const pulls=pool.map(m=>pull(m,1,1,median));const base=pulls.reduce((a,b)=>a+b,0);
+ const pn=1.0*Math.pow(median/s.pr,1.4)*PTF[s.pt]*s.eq*s.mp*(s.nm.startsWith('WEY')?1.05:s.nm.startsWith('Tank')?1.15:1);
+ const cover=s.mk.reduce((a,k)=>a+MK.find(m=>m[0]==k)[1],0);
+ const share=pn/(base+pn),units=SEG[sg]*share*cover;
+ // source of volume: weighted by pull x closeness
+ const close=pool.map((m,i)=>pulls[i]*Math.exp(-Math.pow((m.p-s.pr)/35000,2)-Math.pow((m.r-s.rg)/0.9,2)));
+ const tc=close.reduce((a,b)=>a+b,0)||1;
+ const fromRivals=units*0.85,fromOutside=units*0.15; // 15% new to segment / market growth
+ const src=pool.map((m,i)=>({n:m.n,g:m.g,u:fromRivals*close[i]/tc})).sort((a,b)=>b.u-a.u);
+ let own=src.filter(x=>x.g==='GWM').reduce((a,x)=>a+x.u,0);
+ if(repl){const old=M.find(m=>m.n==='Haval H6 HEV');own+=0} // repriced: replaces old HEV slot
+ return{s,sg,share,units,src,own,net:units-own,cover,median,fromOutside};
+}
+function draw(){
+ const s=S();$('v_pr').textContent='AED '+s.pr.toLocaleString();$('v_rg').textContent=s.rg.toFixed(1);$('v_eq').textContent=s.eq.toFixed(2)+'×';$('v_mp').textContent=s.mp.toFixed(2)+'×';
+ const R=run();
+ // map
+ const W=1000,H=430,L=60,B=40,T=20,Rr=20,X=p=>L+(p-60000)/(250000-60000)*(W-L-Rr),Y=r=>H-B-(r-1)/(4.8-1)*(H-B-T);
+ let g=`<rect width="${W}" height="${H}" rx="10" fill="#0f141a"/>`;
+ // gap bands: price ranges with no GWM model inside each segment band
+ g+=`<rect x="${X(125000)}" y="${Y(3.2)}" width="${X(160000)-X(125000)}" height="${Y(1)-Y(3.2)}" fill="#b48cff" opacity=".07"/><text x="${X(127000)}" y="${Y(3.1)}" fill="#b48cff" font-size="11" opacity=".8">no GWM urban SUV above AED 125k</text>`;
+ g+=`<rect x="${X(125000)}" y="${Y(4.8)}" width="${X(160000)-X(125000)}" height="${Y(3.3)-Y(4.8)}" fill="#b48cff" opacity=".07"/><text x="${X(127000)}" y="${Y(4.65)}" fill="#b48cff" font-size="11" opacity=".8">gap between Tank 300 and 500</text>`;
+ for(let p=75000;p<=250000;p+=25000)g+=`<line x1="${X(p)}" x2="${X(p)}" y1="${T}" y2="${H-B}" stroke="#222a34"/><text x="${X(p)}" y="${H-16}" fill="#9aa6b2" font-size="10" text-anchor="middle">${p/1000}k</text>`;
+ [['Urban',1.05],['Soft-roader',2.8],['Off-road',4.6]].forEach(([t,v])=>g+=`<text x="8" y="${Y(v)+4}" fill="#9aa6b2" font-size="10">${t}</text>`);
+ const C={GWM:'#2fd3a7',JK:'#5aa9ff',CN:'#f5b041'};
+ const boxes=M.map(m=>{const x=X(m.p),y=Y(m.r);return[x-7,y-7,x+7,y+7]});boxes.push([X(S().pr)-12,Y(S().rg)-12,X(S().pr)+150,Y(S().rg)+12]);const ord=[...M].sort((a,b)=>(a.g==='GWM'?0:1)-(b.g==='GWM'?0:1));
+ ord.forEach(m=>{const x=X(m.p),y=Y(m.r);g+=`<circle cx="${x}" cy="${y}" r="7" fill="${C[m.g]}" opacity=".9"><title>${m.n}, AED ${m.p.toLocaleString()}</title></circle>`;
+  const t=m.n+(m.pt!=='petrol'?' ('+m.pt.toUpperCase()+')':''),w=t.length*6.3;
+  const cands=[[x+10,y+4,'start'],[x-10,y+4,'end'],[x+4,y-11,'start'],[x+4,y+19,'start'],[x-4,y-11,'end'],[x-4,y+19,'end'],[x+10,y-22,'start'],[x+10,y+30,'start']];
+  for(const[cx,cy,an]of cands){const bx=an==='start'?cx:cx-w,box=[bx,cy-10,bx+w,cy+3];
+   if(box[2]>W-4||box[0]<4)continue;
+   if(!boxes.some(o=>!(box[2]<o[0]||box[0]>o[2]||box[3]<o[1]||box[1]>o[3]))){boxes.push(box);g+=`<text x="${cx}" y="${cy}" fill="${m.g==='GWM'?'#e8fff7':'#aab6c2'}" font-size="10.5" text-anchor="${an}">${t}</text>`;break}}});
+ g+=`<circle cx="${X(s.pr)}" cy="${Y(s.rg)}" r="11" fill="#b48cff" stroke="#fff" stroke-width="2.5"/><text x="${X(s.pr)+15}" y="${Y(s.rg)-10}" fill="#fff" font-size="12" font-weight="700">${s.nm}</text>`;
+ $('map').innerHTML=g;
+ // kpis
+ $('k1').textContent=fmt(R.units);$('k2').textContent=(R.share*100).toFixed(1)+'%';
+ const cp=R.units?R.own/R.units:0;$('k3').textContent=Math.round(cp*100)+'%';$('k3').style.color=cp>.4?'#ef5b5b':cp>.25?'#f5b041':'#2fd3a7';$('k4').textContent=fmt(R.net);
+ // source chart
+ const top=R.src.slice(0,6),mx=Math.max(...top.map(x=>x.u),R.fromOutside,1);let c='';
+ [...top,{n:'New to segment / market growth',g:'NEWB',u:R.fromOutside}].forEach((x,i)=>{const y=12+i*33,w=(x.u/mx)*230;c+=`<text x="0" y="${y+13}" fill="#cfd8e3" font-size="10.5">${x.n.length>22?x.n.slice(0,21)+'…':x.n}</text><rect x="160" y="${y}" width="${w}" height="18" rx="3" fill="${x.g==='GWM'?'#ef5b5b':x.g==='NEWB'?'#b48cff':'#5aa9ff'}"/><text x="${165+w}" y="${y+13}" fill="#9aa6b2" font-size="10.5">${fmt(x.u)}</text>`});
+ $('src').innerHTML=c+`<text x="0" y="246" fill="#9aa6b2" font-size="10">red = taken from GWM's own models</text>`;
+ // service
+ const vio3=R.units*2.6,visits=vio3*1.8*.6*(s.pt==='ev'?.6:s.pt==='phev'?.9:1),ws=visits/(3600*.8),tech=(s.pt==='petrol')?0:Math.ceil(vio3/600);
+ $('svc').innerHTML=`<tr><td>Vehicles on the road after 3 years</td><td>${fmt(vio3)}</td></tr><tr><td>Extra service visits a year</td><td>${fmt(visits)}</td></tr><tr><td>Workshop capacity needed</td><td>${ws.toFixed(1)} workshops</td></tr><tr><td>Hybrid / EV-certified technicians</td><td>${tech||'—'}</td></tr><tr><td>Launch markets cover</td><td>${Math.round(R.cover*100)}% of GWM GCC sales</td></tr>`;
+ // verdict
+ let v,cl;
+ if(R.share<.025){v=`<b>Wait or rethink.</b> At AED ${s.pr.toLocaleString()} it wins only ${(R.share*100).toFixed(1)}% of the ${R.sg} segment. The segment median is AED ${fmt(R.median)}: move the price or the positioning closer to where buyers are.`;cl='#ef5b5b'}
+ else if(cp>.35){v=`<b>Adjust before launch.</b> ${Math.round(cp*100)}% of its volume comes from GWM's own models, mainly ${R.src.filter(x=>x.g==='GWM').slice(0,2).map(x=>x.n).join(' and ')}. Separate it on price or positioning, or plan the run-out of the model it overlaps.`;cl='#f5b041'}
+ else{v=`<b>Go.</b> About ${fmt(R.net)} net new GWM sales a year, mostly won from ${R.src.filter(x=>x.g!=='GWM').slice(0,2).map(x=>x.n).join(' and ')}. Plan service capacity for ${ws.toFixed(1)} workshops' worth of extra visits by year 3${tech?` and ${tech} certified technicians`:''}.`;cl='#2fd3a7'}
+ $('verdict').innerHTML=v;$('verdict').style.borderColor=cl;
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',draw));
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.p];$('nm').value=p.nm;$('pr').value=p.pr;$('rg').value=p.rg;$('pt').value=p.pt;$('eq').value=p.eq;$('mp').value=p.mp;document.querySelectorAll('#mk input').forEach(i=>i.checked=p.mk.includes(i.value));draw()});
+$('nm').value='WEY midsize PHEV';draw();
+</script></body></html>
